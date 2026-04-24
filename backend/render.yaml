@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: agentpay-backend
+    env: node
+    region: oregon
+    plan: free
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: PORT
+        value: 3000
+      - key: SUPABASE_URL
+        sync: false        # Set in Render dashboard
+      - key: SUPABASE_ANON_KEY
+        sync: false        # Set in Render dashboard
+      - key: GEMINI_API_KEY
+        sync: false        # Set in Render dashboard
+      - key: ARC_RPC_URL
+        value: https://rpc.testnet.arc.network
+      - key: CORS_ORIGIN
+        sync: false        # Set to your Netlify URL, e.g. https://agentpay.netlify.app
